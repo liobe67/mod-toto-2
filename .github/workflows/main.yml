@@ -1,0 +1,30 @@
+name: Compiler le JAR (Gradle)
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Configurer Java 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Donner les droits et compiler
+        run: |
+          chmod +x gradlew
+          ./gradlew build
+
+      - name: Sauvegarder le fichier .jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: mon-projet-jar
+          path: build/libs/*.jar
